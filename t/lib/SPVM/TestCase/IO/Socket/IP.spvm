@@ -10,6 +10,7 @@ class TestCase::IO::Socket::IP {
   use Sys::Signal;
   use Sys::Signal::Constant as SIGNAL;
   use Test::Server::Echo;
+  use Go::Timer;
   
   our $LOCALHOST : string;
   our $LOCALHOST_V6 : string;
@@ -1706,7 +1707,7 @@ class TestCase::IO::Socket::IP {
       
       {
         # Create a context with a negative timeout to ensure an immediate connection timeout.
-        my $ctx_derived = Go::Context->with_timeout_sec(Go::Context->background, -1.0);
+        my $ctx_derived = Go->bg->with_timeout_sec_v2(-1.0);
         my $ctx = $ctx_derived->context;
         
         my $socket = (IO::Socket::IP)undef;
@@ -1768,7 +1769,7 @@ class TestCase::IO::Socket::IP {
           
           my $client_socket = $listen_socket->accept(Go->bg);
           
-          Go->sleep(Go::Duration_1l->new_from_sec(1.0));
+          Go::Timer->sleep(Go::Duration_1l->new_from_sec(1.0));
           
           $client_socket->close;
           $listen_socket->close;
@@ -1788,7 +1789,7 @@ class TestCase::IO::Socket::IP {
         });
         
         # Create a context with a short timeout (0.5 seconds) for sysread
-        my $ctx_derived = Go::Context->with_timeout_sec(Go::Context->background, 0.5);
+        my $ctx_derived = Go->bg->with_timeout_sec_v2(0.5);
         my $ctx = $ctx_derived->context;
         
         my $buffer = (mutable string)new_string_len 1024;
@@ -1844,7 +1845,7 @@ class TestCase::IO::Socket::IP {
           my $client_socket = $listen_socket->accept(Go->bg);
           
           # Keep the connection alive longer than the client's timeout.
-          Go->sleep(Go::Duration_1l->new_from_sec(2.0));
+          Go::Timer->sleep(Go::Duration_1l->new_from_sec(2.0));
           
           $client_socket->close;
           $listen_socket->close;
@@ -1863,7 +1864,7 @@ class TestCase::IO::Socket::IP {
         });
         
         # Create a context with a very short timeout to ensure it triggers.
-        my $ctx_derived = Go::Context->with_timeout_sec(Go::Context->background, 0.5);
+        my $ctx_derived = Go->bg->with_timeout_sec_v2(0.5);
         my $ctx = $ctx_derived->context;
         
         # Smaller payload, but send many times.
@@ -1909,7 +1910,7 @@ class TestCase::IO::Socket::IP {
         });
         
         # Create a context with a short timeout (0.5 seconds) for accept.
-        my $ctx_derived = Go::Context->with_timeout_sec(Go::Context->background, 0.5);
+        my $ctx_derived = Go->bg->with_timeout_sec_v2(0.5);
         my $ctx = $ctx_derived->context;
         
         my $client_socket = $listen_socket->accept($ctx);
@@ -1961,7 +1962,7 @@ class TestCase::IO::Socket::IP {
           
           my $client_socket = $listen_socket->accept(Go->bg);
           
-          Go->sleep(Go::Duration_1l->new_from_sec(1.0));
+          Go::Timer->sleep(Go::Duration_1l->new_from_sec(1.0));
           
           $client_socket->close;
           $listen_socket->close;
@@ -1979,7 +1980,7 @@ class TestCase::IO::Socket::IP {
           PeerPort => $port,
         });
         
-        my $ctx_derived = Go::Context->with_timeout_sec(Go::Context->background, 0.3);
+        my $ctx_derived = Go->bg->with_timeout_sec_v2(0.3);
         my $ctx = $ctx_derived->context;
         
         my $buffer = (mutable string)new_string_len 1024;
@@ -2030,7 +2031,7 @@ class TestCase::IO::Socket::IP {
           
           my $client_socket = $listen_socket->accept(Go->bg);
           
-          Go->sleep(Go::Duration_1l->new_from_sec(1.5));
+          Go::Timer->sleep(Go::Duration_1l->new_from_sec(1.5));
           
           $client_socket->close;
           $listen_socket->close;
@@ -2048,7 +2049,7 @@ class TestCase::IO::Socket::IP {
           PeerPort => $port,
         });
         
-        my $ctx_derived = Go::Context->with_timeout_sec(Go::Context->background, 0.3);
+        my $ctx_derived = Go->bg->with_timeout_sec_v2(0.3);
         my $ctx = $ctx_derived->context;
         
         my $payload = Fn->repeat("a", 8192);
