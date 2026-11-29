@@ -1707,7 +1707,7 @@ class TestCase::IO::Socket::IP {
       
       {
         # Create a context with a negative timeout to ensure an immediate connection timeout.
-        my $ctx_derived = Go->bg->with_timeout_sec_v2(-1.0);
+        my $ctx_derived = Go->bg->with_timeout_sec(-1.0);
         my $ctx = $ctx_derived->context;
         
         my $socket = (IO::Socket::IP)undef;
@@ -1789,7 +1789,7 @@ class TestCase::IO::Socket::IP {
         });
         
         # Create a context with a short timeout (0.5 seconds) for sysread
-        my $ctx_derived = Go->bg->with_timeout_sec_v2(0.5);
+        my $ctx_derived = Go->bg->with_timeout_sec(0.5);
         my $ctx = $ctx_derived->context;
         
         my $buffer = (mutable string)new_string_len 1024;
@@ -1864,7 +1864,7 @@ class TestCase::IO::Socket::IP {
         });
         
         # Create a context with a very short timeout to ensure it triggers.
-        my $ctx_derived = Go->bg->with_timeout_sec_v2(0.5);
+        my $ctx_derived = Go->bg->with_timeout_sec(0.5);
         my $ctx = $ctx_derived->context;
         
         # Smaller payload, but send many times.
@@ -1910,7 +1910,7 @@ class TestCase::IO::Socket::IP {
         });
         
         # Create a context with a short timeout (0.5 seconds) for accept.
-        my $ctx_derived = Go->bg->with_timeout_sec_v2(0.5);
+        my $ctx_derived = Go->bg->with_timeout_sec(0.5);
         my $ctx = $ctx_derived->context;
         
         my $client_socket = $listen_socket->accept($ctx);
@@ -1980,7 +1980,7 @@ class TestCase::IO::Socket::IP {
           PeerPort => $port,
         });
         
-        my $ctx_derived = Go->bg->with_timeout_sec_v2(0.3);
+        my $ctx_derived = Go->bg->with_timeout_sec(0.3);
         my $ctx = $ctx_derived->context;
         
         my $buffer = (mutable string)new_string_len 1024;
@@ -2049,7 +2049,7 @@ class TestCase::IO::Socket::IP {
           PeerPort => $port,
         });
         
-        my $ctx_derived = Go->bg->with_timeout_sec_v2(0.3);
+        my $ctx_derived = Go->bg->with_timeout_sec(0.3);
         my $ctx = $ctx_derived->context;
         
         my $payload = Fn->repeat("a", 8192);
