@@ -2,7 +2,7 @@
 # MIT License
 
 class IO {
-  version "0.262";
+  version "0.263";
   
   use IO::File;
   use IO::Dir;

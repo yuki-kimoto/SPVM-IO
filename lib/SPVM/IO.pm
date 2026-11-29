@@ -1,6 +1,6 @@
 package SPVM::IO;
 
-our $VERSION = "0.262";
+our $VERSION = "0.263";
 
 1;
 
