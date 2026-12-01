@@ -3,14 +3,18 @@
 
 class IO::Pipe::End extends IO::Handle {
   
-  use Sys;
-  use Go;
+  use Go::OS::File;
+  
+  has go_file : ro Go::OS::File;
   
   static method new : IO::Pipe::End ($options : object[] = undef) {
     
     my $self = new IO::Pipe::End;
     
     $self->init($options);
+    
+    my $go_file = Go::OS::File->new_pipe_end($self->{fd});
+    $self->{go_file} = $go_file;
     
     return $self;
   }
@@ -22,37 +26,37 @@ class IO::Pipe::End extends IO::Handle {
   
   method sysread : int ($context : Go::Context, $string : mutable string, $length : int = -1, $offset : int = 0) {
     
-    unless ($length > -1) {
-      $length = length $string;
+    unless ($self->opened) {
+      die "This pipe end is not opened or already closed.";
     }
     
-    my $fd = $self->{fd};
-    my $read_length = Go->gosched_pipe_read($context, $fd, $string, $length, $offset);
+    my $go_file = $self->{go_file};
+    my $read_length = $go_file->read($context, $string, $length, $offset);
     
     return $read_length;
   }
   
   method syswrite : int ($context : Go::Context, $string : string, $length : int = -1, $offset : int = 0) {
     
-    unless ($length > -1) {
-      $length = length $string;
+    unless ($self->opened) {
+      die "This pipe end is not opened or already closed.";
     }
     
-    my $fd = $self->{fd};
-    my $write_length = Go->gosched_pipe_write($context, $fd, $string, $length, $offset);
+    my $go_file = $self->{go_file};
+    my $write_length = $go_file->write($context, $string, $length, $offset);
     
     return $write_length;
   }
   
   method close : void () {
-    unless ($self->opened) {
-      die "This socket is not opened or already closed.";
-    }
     
-    my $fd = $self->{fd};
-    Go->gosched_pipe_cancel($fd);
-    Sys::Socket->close($fd);
-    $self->{fd} = -1;
+    if ($self->opened) {
+      my $go_file = $self->{go_file};
+      $go_file->close;
+      $self->{go_file} = undef;
+      
+      $self->SUPER::close;
+    }
   }
   
 }
