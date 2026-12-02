@@ -152,7 +152,7 @@ class IO::Socket extends IO::Handle {
     my $accepted = (IO::Socket)Native::MethodCall->call_class_method($class, "new", [(object)$options]);
     if ($peer_ref) { $peer_ref->[0] = $accepted_sockaddr; }
     
-    $self->{socket_category} = &SOCKET_CATEGORY_ACCEPTED;
+    $accepted->{socket_category} = &SOCKET_CATEGORY_ACCEPTED;
     
     return $accepted;
   }
