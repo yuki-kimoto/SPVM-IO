@@ -119,7 +119,6 @@ class IO::Socket extends IO::Handle {
     }
     
     $self->{go_poll}->close;
-    $self->{go_poll} = undef;
     
     my $fd = $self->{fd};
     Sys::Socket->close($fd);
