@@ -54,8 +54,6 @@ class IO::Pipe::End extends IO::Handle {
       my $go_file = $self->{go_file};
       $go_file->close;
       $self->{go_file} = undef;
-      
-      $self->SUPER::close;
     }
   }
   
