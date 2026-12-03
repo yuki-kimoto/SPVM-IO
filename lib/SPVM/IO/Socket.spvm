@@ -15,6 +15,7 @@ class IO::Socket extends IO::Handle {
   use Hash;
   use Errno;
   use Go;
+  use Go::OS::Poll;
   use Sys::Socket::Errno;
   use Fn;
   use Native::MethodCall;
@@ -43,6 +44,8 @@ class IO::Socket extends IO::Handle {
   has local_sockaddr : protected Sys::Socket::Sockaddr;
   
   has peer_sockaddr : protected Sys::Socket::Sockaddr;
+  
+  has go_poll : Go::OS::Poll;
   
   # Instance Methods
   protected method init : void ($options : object[] = undef) {
@@ -112,16 +115,20 @@ class IO::Socket extends IO::Handle {
   
   method close : void () {
     unless ($self->opened) {
-      die "This socket is not opened or already closed.";
+      return;
     }
+    
+    $self->{go_poll}->close;
+    $self->{go_poll} = undef;
+    
     my $fd = $self->{fd};
-    Go->gosched_poll_cancel($fd);
     Sys::Socket->close($fd);
     $self->{fd} = -1;
   }
   
   method accept : IO::Socket ($context : Go::Context, $peer_ref : Sys::Socket::Sockaddr[] = undef) {
     my $fd = $self->{fd};
+    my $go_poll = $self->{go_poll};
     my $accepted_fd = -1;
     my $accepted_sockaddr = (Sys::Socket::Sockaddr)undef;
     
@@ -130,7 +137,7 @@ class IO::Socket extends IO::Handle {
       if ($@) {
         my $again = Sys::Socket::Errno->is_accept_again(Sys::Socket::Errno->errno);
         if ($again) {
-          Go->gosched_poll_read($context, $fd);
+          $go_poll->read($context);
           next;
         }
         else {
@@ -153,6 +160,7 @@ class IO::Socket extends IO::Handle {
     if ($peer_ref) { $peer_ref->[0] = $accepted_sockaddr; }
     
     $accepted->{socket_category} = &SOCKET_CATEGORY_ACCEPTED;
+    $accepted->{go_poll} = Go::OS::Poll->new_poll($accepted_fd);
     
     return $accepted;
   }
@@ -160,13 +168,14 @@ class IO::Socket extends IO::Handle {
   method recvfrom : int ($context : Go::Context, $buffer : mutable string, $length : int, $flags : int, $from_ref : Sys::Socket::Sockaddr[], $offset : int = 0) {
     unless ($length >= 0) { $length = length $buffer; }
     my $fd = $self->{fd};
+    my $go_poll = $self->{go_poll};
     my $recv_length = -1;
     while (1) {
       eval { $recv_length = Sys->recvfrom($fd, $buffer, $length, $flags, $from_ref, $offset); }
       if ($@) {
         my $again = Sys::Socket::Errno->is_read_again(Sys::Socket::Errno->errno);
         if ($again) {
-          Go->gosched_poll_read($context, $fd);
+          $go_poll->read($context);
           next;
         }
         else {
@@ -178,17 +187,17 @@ class IO::Socket extends IO::Handle {
     return $recv_length;
   }
   
-  
   method sendto : int ($context : Go::Context, $buffer : string, $flags : int, $to : Sys::Socket::Sockaddr, $length : int = -1, $offset : int = 0) {
     unless ($length >= 0) { $length = length $buffer; }
     my $fd = $self->{fd};
+    my $go_poll = $self->{go_poll};
     my $send_length = -1;
     while (1) {
       eval { $send_length = Sys->sendto($fd, $buffer, $flags, $to, $length, $offset); }
       if ($@) {
         my $again = Sys::Socket::Errno->is_write_again(Sys::Socket::Errno->errno);
         if ($again) {
-          Go->gosched_poll_write($context, $fd);
+          $go_poll->write($context);
           next;
         }
         else {
@@ -254,10 +263,12 @@ class IO::Socket extends IO::Handle {
     my $fd = -1;
     Sys->socket(\$fd, $domain, $type, $protocol);
     $self->{fd} = $fd;
+    $self->{go_poll} = Go::OS::Poll->new_poll($fd);
   }
   
   protected method connect : void ($context : Go::Context) {
     my $fd = $self->{fd};
+    my $go_poll = $self->{go_poll};
     my $sockaddr = $self->{peer_sockaddr};
     
     while (1) {
@@ -265,7 +276,7 @@ class IO::Socket extends IO::Handle {
       if ($@) {
         my $again = Sys::Socket::Errno->is_connect_again(Sys::Socket::Errno->errno);
         if ($again) {
-          Go->gosched_poll_write($context, $fd);
+          $go_poll->write($context);
           next;
         }
         else {
