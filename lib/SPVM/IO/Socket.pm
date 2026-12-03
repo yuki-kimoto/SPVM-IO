@@ -44,26 +44,23 @@ If an I/O operation cannot be completed immediately, the current goroutine yield
 B<Example:>
 
   # Running a concurrent TCP server
-  Go->go(method : void () {
-    my $listen = IO::Socket::IP->new({
-      Context => Go->bg,
-      LocalAddr => "0.0.0.0",
-      LocalPort => 8080,
-      Listen    => 10,
-    });
     
-    while (my $client = $listen->accept) {
-      # Handle each connection in a new goroutine
-      Go->go([$client : IO::Socket] method : void () {
-        my $buf = (mutable string)new_string_len 1024;
-        $client->sysread(Go->bg, $buf);
-        $client->syswrite(Go->bg, "Hello from Goroutine!");
-        $client->close;
-      });
-    }
+  my $listen = IO::Socket::IP->new({
+    Context => Go->bg,
+    LocalAddr => "0.0.0.0",
+    LocalPort => 8080,
+    Listen    => 10,
   });
   
-  Go->gosched;
+  while (my $client = $listen->accept) {
+    # Handle each connection in a new goroutine
+    Go->go([$client : IO::Socket] method : void () {
+      my $buf = (mutable string)new_string_len 1024;
+      $client->sysread(Go->bg, $buf);
+      $client->syswrite(Go->bg, "Hello from Goroutine!");
+      $client->close;
+    });
+  }
 
 =head1 Well Known Child Classes
 
@@ -195,7 +192,7 @@ Exceptions:
 
 Exceptions thrown by L<Sys#connect> method could be thrown.
 
-Exceptions thrown by L<Go#gosched_io_write|SPVM::Go/"gosched_io_write"> method could be thrown.
+Exceptions thrown by L<Go::OS::Poll#write|SPVM:Go::OS::Poll/"write"> method could be thrown.
 
 =head2 bind
 
@@ -235,7 +232,7 @@ Exceptions:
 
 Exceptions thrown by L<Sys#accept|SPVM::Sys|/"accept"> method could be thrown.
 
-Exceptions thrown by L<Go#gosched_io_read|SPVM::Go/"gosched_io_read"> method could be thrown.
+Exceptions thrown by L<Go::OS::Poll#read|SPVM:Go::OS::Poll/"read"> method could be thrown.
 
 =head2 shutdown
 
@@ -273,7 +270,7 @@ Exceptions:
 
 Exceptions thrown by L<Sys#recvfrom|SPVM::Sys/"recvfrom"> method could be thrown.
 
-Exceptions thrown by L<Go#gosched_io_read|SPVM::Go/"gosched_io_read"> method could be thrown.
+Exceptions thrown by L<Go::OS::Poll#read|SPVM:Go::OS::Poll/"read"> method could be thrown.
 
 =head2 sendto
 
@@ -287,7 +284,7 @@ Exceptions:
 
 Exceptions thrown by L<Sys#sendto|SPVM::Sys/"sendto"> method could be thrown.
 
-Exceptions thrown by L<Go#gosched_io_write|SPVM::Go/"gosched_io_write"> method could be thrown.
+Exceptions thrown by L<Go::OS::Poll#write|SPVM:Go::OS::Poll/"write"> method could be thrown.
 
 =head2 recv
 
