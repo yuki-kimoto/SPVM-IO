@@ -53,7 +53,6 @@ class IO::Pipe::End extends IO::Handle {
     if ($self->opened) {
       my $go_file = $self->{go_file};
       $go_file->close;
-      $self->{go_file} = undef;
     }
   }
   
