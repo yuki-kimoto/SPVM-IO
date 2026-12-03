@@ -1,5 +1,14 @@
 Revision history for SPVM::IO
 
+0.265 2026-12-03
+  [Requirement Changes]
+    - Require SPVM::Go 0.065.
+  [Bug Fix]
+    - Fix bug that SOCKET_CATEGORY_ACCEPTED is set to server socket.
+    - Fix IO::Pipe::End close exception.
+  [Changes]
+    - Use Go::OS::Poll instead of Go->gosched_xxx.
+
 0.264 2026-12-01
   [Test Improvement]
     - Use Go::Context::Error instead of Go::Error::IOTimeout.
