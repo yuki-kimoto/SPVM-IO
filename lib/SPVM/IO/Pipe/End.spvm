@@ -3,9 +3,9 @@
 
 class IO::Pipe::End extends IO::Handle {
   
-  use Go::OS::File;
+  use Go::File;
   
-  has go_file : ro Go::OS::File;
+  has go_file : ro Go::File;
   
   static method new : IO::Pipe::End ($options : object[] = undef) {
     
@@ -13,7 +13,7 @@ class IO::Pipe::End extends IO::Handle {
     
     $self->init($options);
     
-    my $go_file = Go::OS::File->new_pipe_end($self->{fd});
+    my $go_file = Go::File->new_pipe_end($self->{fd});
     $self->{go_file} = $go_file;
     
     return $self;

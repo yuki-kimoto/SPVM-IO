@@ -211,11 +211,11 @@ class TestCase::IO::Select {
   static method select_with_server : int () {
     my $success_ref = [0];
     
-    my $wg = Go::Sync::WaitGroup->new;
+    my $wg = Go::WaitGroup->new;
     $wg->add(1);
     
-    Go->go([$success_ref : int[], $wg : Go::Sync::WaitGroup] method : void () {
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+    Go->go([$success_ref : int[], $wg : Go::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       $success_ref->[0] = 1;

@@ -2,7 +2,7 @@ class TestCase::IO::Socket::Online {
   use IO::Socket;
   use IO::Socket::INET;
   use IO::Socket::UNIX;
-  use Go::Sync::WaitGroup;
+  use Go::WaitGroup;
   use Go;
   use Fn;
 
@@ -129,15 +129,15 @@ class TestCase::IO::Socket::Online {
   }
 
   static method goroutine : int () {
-    my $wg = Go::Sync::WaitGroup->new;
+    my $wg = Go::WaitGroup->new;
     $wg->add(2);
     
     # Capture class variables to local variables for the closure
     my $host = $HTTP_HOST;
     my $port = $HTTP_PORT;
 
-    Go->go([$wg : Go::Sync::WaitGroup, $host : string, $port : int] method : void () {
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () { $wg->done; });
+    Go->go([$wg : Go::WaitGroup, $host : string, $port : int] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () { $wg->done; });
       
       my $socket = IO::Socket::IP->new({Context => Go->bg, PeerAddr => $host, PeerPort => $port});
       my $send_buffer = "GET /get HTTP/1.0\r\nHost: httpbin.org\r\n\r\n";
@@ -152,8 +152,8 @@ class TestCase::IO::Socket::Online {
       $socket->close;
     });
     
-    Go->go([$wg : Go::Sync::WaitGroup, $host : string, $port : int] method : void () {
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () { $wg->done; });
+    Go->go([$wg : Go::WaitGroup, $host : string, $port : int] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () { $wg->done; });
       
       my $socket = IO::Socket::IP->new({Context => Go->bg, PeerAddr => $host, PeerPort => $port});
       my $send_buffer = "GET /get HTTP/1.0\r\nHost: httpbin.org\r\n\r\n";

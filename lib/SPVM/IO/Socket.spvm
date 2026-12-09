@@ -15,7 +15,7 @@ class IO::Socket extends IO::Handle {
   use Hash;
   use Errno;
   use Go;
-  use Go::OS::Poll;
+  use Go::Poll;
   use Sys::Socket::Errno;
   use Fn;
   use Native::MethodCall;
@@ -45,7 +45,7 @@ class IO::Socket extends IO::Handle {
   
   has peer_sockaddr : protected Sys::Socket::Sockaddr;
   
-  has go_poll : Go::OS::Poll;
+  has go_poll : Go::Poll;
   
   # Instance Methods
   protected method init : void ($options : object[] = undef) {
@@ -159,7 +159,7 @@ class IO::Socket extends IO::Handle {
     if ($peer_ref) { $peer_ref->[0] = $accepted_sockaddr; }
     
     $accepted->{socket_category} = &SOCKET_CATEGORY_ACCEPTED;
-    $accepted->{go_poll} = Go::OS::Poll->new_poll($accepted_fd);
+    $accepted->{go_poll} = Go::Poll->new_poll($accepted_fd);
     
     return $accepted;
   }
@@ -262,7 +262,7 @@ class IO::Socket extends IO::Handle {
     my $fd = -1;
     Sys->socket(\$fd, $domain, $type, $protocol);
     $self->{fd} = $fd;
-    $self->{go_poll} = Go::OS::Poll->new_poll($fd);
+    $self->{go_poll} = Go::Poll->new_poll($fd);
   }
   
   protected method connect : void ($context : Go::Context) {

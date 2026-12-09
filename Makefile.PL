@@ -51,7 +51,7 @@ WriteMakefile(
     %configure_and_runtime_requires,
     'SPVM::Sys' => '0.584',
     'SPVM::Math' => '1.013',
-    'SPVM::Go' => '0.065',
+    'SPVM::Go' => '0.072',
     'SPVM::Net::DNS::Native' => '0.003',
   },
   TEST_REQUIRES => {

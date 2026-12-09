@@ -60,7 +60,7 @@ If no data is available, it yields until the pipe is ready.
 
 Exceptions:
 
-Exceptions thrown by L<Go::OS::Poll#read|SPVM::Go::OS::Poll/"read"> method could be thrown.
+Exceptions thrown by L<Go::Poll#read|SPVM::Go::Poll/"read"> method could be thrown.
 
 =head2 syswrite
 
@@ -72,7 +72,7 @@ If the buffer is full, it yields until space becomes available.
 
 Exceptions:
 
-Exceptions thrown by L<Go::OS::Poll#write|SPVM::Go::OS::Poll/"write"> method could be thrown.
+Exceptions thrown by L<Go::Poll#write|SPVM::Go::Poll/"write"> method could be thrown.
 
 =head2 close
 

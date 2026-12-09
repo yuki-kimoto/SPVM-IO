@@ -2,7 +2,7 @@ class TestCase::IO::Socket::UNIX {
   use IO::Socket;
   use IO::Socket::IP;
   use IO::Socket::UNIX;
-  use Go::Sync::WaitGroup;
+  use Go::WaitGroup;
   use Go;
   use Fn;
   use Sys::Socket::Constant as SOCKET_C;
@@ -24,13 +24,13 @@ class TestCase::IO::Socket::UNIX {
     
     my $wait_server_start_ch = Go->make;
     
-    my $wg = Go::Sync::WaitGroup->new;
+    my $wg = Go::WaitGroup->new;
     
     $wg->add(2);
     
-    Go->go([$wg : Go::Sync::WaitGroup, $sock_path : string, $success_ref : int[], $wait_server_start_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $sock_path : string, $success_ref : int[], $wait_server_start_ch : Go::Channel] method : void () {
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -66,9 +66,9 @@ class TestCase::IO::Socket::UNIX {
       $client_socket->syswrite(Go->bg, $data, $read_length);
     });
     
-    Go->go([$wg : Go::Sync::WaitGroup, $success_ref : int[], $sock_path : string, $wait_server_start_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $success_ref : int[], $sock_path : string, $wait_server_start_ch : Go::Channel] method : void () {
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -125,7 +125,7 @@ class TestCase::IO::Socket::UNIX {
     
     my $success_ref = [1];
     
-    my $wg = Go::Sync::WaitGroup->new;
+    my $wg = Go::WaitGroup->new;
     
     $wg->add(2);
     
@@ -137,9 +137,9 @@ class TestCase::IO::Socket::UNIX {
     my $client_sock_path = "$dir/client.sock";
     
     # Server goroutine
-    Go->go([$wg : Go::Sync::WaitGroup, $server_sock_path : string, $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel, $success_ref : int[]] method : void () {
+    Go->go([$wg : Go::WaitGroup, $server_sock_path : string, $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel, $success_ref : int[]] method : void () {
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -212,11 +212,11 @@ class TestCase::IO::Socket::UNIX {
     });
     
     # Client goroutine
-    Go->go([$wg : Go::Sync::WaitGroup, $success_ref : int[], $server_sock_path : string, $client_sock_path : string, $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $success_ref : int[], $server_sock_path : string, $client_sock_path : string, $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
       
       $wait_server_start_ch->read;
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       

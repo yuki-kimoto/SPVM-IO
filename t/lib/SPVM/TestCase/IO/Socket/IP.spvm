@@ -2,7 +2,7 @@ class TestCase::IO::Socket::IP {
   use IO::Socket;
   use IO::Socket::IP;
   use IO::Socket::UNIX;
-  use Go::Sync::WaitGroup;
+  use Go::WaitGroup;
   use Go;
   use Fn;
   use Sys::Socket::Constant as SOCKET_C;
@@ -27,7 +27,7 @@ class TestCase::IO::Socket::IP {
     
     my $success_ref = [1];
     
-    my $wg = Go::Sync::WaitGroup->new;
+    my $wg = Go::WaitGroup->new;
     
     $wg->add(2);
     
@@ -35,9 +35,9 @@ class TestCase::IO::Socket::IP {
     my $stop_server_ch = Go->make;
     
     my $port_ref = [-1];
-    Go->go([$wg : Go::Sync::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -67,13 +67,13 @@ class TestCase::IO::Socket::IP {
       }
     });
     
-    Go->go([$wg : Go::Sync::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
       
       $wait_server_start_ch->read;
       
       my $port = $port_ref->[0];
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -197,7 +197,7 @@ class TestCase::IO::Socket::IP {
     
     my $success_ref = [1];
     
-    my $wg = Go::Sync::WaitGroup->new;
+    my $wg = Go::WaitGroup->new;
     
     $wg->add(2);
     
@@ -205,9 +205,9 @@ class TestCase::IO::Socket::IP {
     my $stop_server_ch = Go->make;
     
     my $port_ref = [-1];
-    Go->go([$wg : Go::Sync::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -232,13 +232,13 @@ class TestCase::IO::Socket::IP {
       eval { $server_socket->accept(Go->bg); }
     });
     
-    Go->go([$wg : Go::Sync::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
       
       $wait_server_start_ch->read;
       
       my $port = $port_ref->[0];
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -269,7 +269,7 @@ class TestCase::IO::Socket::IP {
     
     my $success_ref = [1];
     
-    my $wg = Go::Sync::WaitGroup->new;
+    my $wg = Go::WaitGroup->new;
     
     $wg->add(2);
     
@@ -277,9 +277,9 @@ class TestCase::IO::Socket::IP {
     my $stop_server_ch = Go->make;
     
     my $port_ref = [-1];
-    Go->go([$wg : Go::Sync::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -304,13 +304,13 @@ class TestCase::IO::Socket::IP {
       eval { $server_socket->accept(Go->bg); }
     });
     
-    Go->go([$wg : Go::Sync::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
       
       $wait_server_start_ch->read;
       
       my $port = $port_ref->[0];
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -341,7 +341,7 @@ class TestCase::IO::Socket::IP {
     
     my $success_ref = [1];
     
-    my $wg = Go::Sync::WaitGroup->new;
+    my $wg = Go::WaitGroup->new;
     
     $wg->add(2);
     
@@ -349,9 +349,9 @@ class TestCase::IO::Socket::IP {
     my $stop_server_ch = Go->make;
     
     my $port_ref = [-1];
-    Go->go([$wg : Go::Sync::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -376,13 +376,13 @@ class TestCase::IO::Socket::IP {
       eval { $server_socket->accept(Go->bg); }
     });
     
-    Go->go([$wg : Go::Sync::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
       
       $wait_server_start_ch->read;
       
       my $port = $port_ref->[0];
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -414,7 +414,7 @@ class TestCase::IO::Socket::IP {
     
     my $success_ref = [1];
     
-    my $wg = Go::Sync::WaitGroup->new;
+    my $wg = Go::WaitGroup->new;
     
     $wg->add(2);
     
@@ -422,9 +422,9 @@ class TestCase::IO::Socket::IP {
     my $stop_server_ch = Go->make;
     
     my $port_ref = [-1];
-    Go->go([$wg : Go::Sync::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -449,13 +449,13 @@ class TestCase::IO::Socket::IP {
       eval { $server_socket->accept(Go->bg); }
     });
     
-    Go->go([$wg : Go::Sync::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
       
       $wait_server_start_ch->read;
       
       my $port = $port_ref->[0];
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -488,7 +488,7 @@ class TestCase::IO::Socket::IP {
     
     my $success_ref = [1];
     
-    my $wg = Go::Sync::WaitGroup->new;
+    my $wg = Go::WaitGroup->new;
     
     $wg->add(2);
     
@@ -496,9 +496,9 @@ class TestCase::IO::Socket::IP {
     my $stop_server_ch = Go->make;
     
     my $port_ref = [-1];
-    Go->go([$wg : Go::Sync::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -523,13 +523,13 @@ class TestCase::IO::Socket::IP {
       eval { $server_socket->accept(Go->bg); }
     });
     
-    Go->go([$wg : Go::Sync::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
       
       $wait_server_start_ch->read;
       
       my $port = $port_ref->[0];
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -560,7 +560,7 @@ class TestCase::IO::Socket::IP {
     
     my $success_ref = [1];
     
-    my $wg = Go::Sync::WaitGroup->new;
+    my $wg = Go::WaitGroup->new;
     
     $wg->add(2);
     
@@ -568,9 +568,9 @@ class TestCase::IO::Socket::IP {
     my $stop_server_ch = Go->make;
     
     my $port_ref = [-1];
-    Go->go([$wg : Go::Sync::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -595,13 +595,13 @@ class TestCase::IO::Socket::IP {
       eval { $server_socket->accept(Go->bg); }
     });
     
-    Go->go([$wg : Go::Sync::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
       
       $wait_server_start_ch->read;
       
       my $port = $port_ref->[0];
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -632,7 +632,7 @@ class TestCase::IO::Socket::IP {
     
     my $success_ref = [1];
     
-    my $wg = Go::Sync::WaitGroup->new;
+    my $wg = Go::WaitGroup->new;
     
     $wg->add(2);
     
@@ -640,9 +640,9 @@ class TestCase::IO::Socket::IP {
     my $stop_server_ch = Go->make;
     
     my $port_ref = [-1];
-    Go->go([$wg : Go::Sync::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -668,13 +668,13 @@ class TestCase::IO::Socket::IP {
       eval { $server_socket->accept(Go->bg); }
     });
     
-    Go->go([$wg : Go::Sync::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
       
       $wait_server_start_ch->read;
       
       my $port = $port_ref->[0];
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -722,7 +722,7 @@ class TestCase::IO::Socket::IP {
     
     my $success_ref = [1];
     
-    my $wg = Go::Sync::WaitGroup->new;
+    my $wg = Go::WaitGroup->new;
     
     $wg->add(2);
     
@@ -730,9 +730,9 @@ class TestCase::IO::Socket::IP {
     my $stop_server_ch = Go->make;
     
     my $port_ref = [-1];
-    Go->go([$wg : Go::Sync::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -758,13 +758,13 @@ class TestCase::IO::Socket::IP {
       eval { $server_socket->accept(Go->bg); }
     });
     
-    Go->go([$wg : Go::Sync::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
       
       $wait_server_start_ch->read;
       
       my $port = $port_ref->[0];
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -810,7 +810,7 @@ class TestCase::IO::Socket::IP {
     
     my $success_ref = [1];
     
-    my $wg = Go::Sync::WaitGroup->new;
+    my $wg = Go::WaitGroup->new;
     
     $wg->add(2);
     
@@ -818,9 +818,9 @@ class TestCase::IO::Socket::IP {
     my $stop_server_ch = Go->make;
     
     my $port_ref = [-1];
-    Go->go([$wg : Go::Sync::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -846,13 +846,13 @@ class TestCase::IO::Socket::IP {
       eval { $server_socket->accept(Go->bg); }
     });
     
-    Go->go([$wg : Go::Sync::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
       
       $wait_server_start_ch->read;
       
       my $port = $port_ref->[0];
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -883,7 +883,7 @@ class TestCase::IO::Socket::IP {
     
     my $success_ref = [1];
     
-    my $wg = Go::Sync::WaitGroup->new;
+    my $wg = Go::WaitGroup->new;
     
     $wg->add(2);
     
@@ -891,9 +891,9 @@ class TestCase::IO::Socket::IP {
     my $stop_server_ch = Go->make;
     
     my $port_ref = [-1];
-    Go->go([$wg : Go::Sync::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -919,13 +919,13 @@ class TestCase::IO::Socket::IP {
       eval { $server_socket->accept(Go->bg); }
     });
     
-    Go->go([$wg : Go::Sync::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
       
       $wait_server_start_ch->read;
       
       my $port = $port_ref->[0];
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -956,7 +956,7 @@ class TestCase::IO::Socket::IP {
     
     my $success_ref = [1];
     
-    my $wg = Go::Sync::WaitGroup->new;
+    my $wg = Go::WaitGroup->new;
     
     $wg->add(2);
     
@@ -964,9 +964,9 @@ class TestCase::IO::Socket::IP {
     my $stop_server_ch = Go->make;
     
     my $port_ref = [-1];
-    Go->go([$wg : Go::Sync::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -992,13 +992,13 @@ class TestCase::IO::Socket::IP {
       eval { $server_socket->accept(Go->bg); }
     });
     
-    Go->go([$wg : Go::Sync::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
       
       $wait_server_start_ch->read;
       
       my $port = $port_ref->[0];
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -1030,7 +1030,7 @@ class TestCase::IO::Socket::IP {
     
     my $success_ref = [1];
     
-    my $wg = Go::Sync::WaitGroup->new;
+    my $wg = Go::WaitGroup->new;
     
     $wg->add(2);
     
@@ -1038,9 +1038,9 @@ class TestCase::IO::Socket::IP {
     my $stop_server_ch = Go->make;
     
     my $port_ref = [-1];
-    Go->go([$wg : Go::Sync::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -1066,13 +1066,13 @@ class TestCase::IO::Socket::IP {
       eval { $server_socket->accept(Go->bg); }
     });
     
-    Go->go([$wg : Go::Sync::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
       
       $wait_server_start_ch->read;
       
       my $port = $port_ref->[0];
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -1103,7 +1103,7 @@ class TestCase::IO::Socket::IP {
     
     my $success_ref = [1];
     
-    my $wg = Go::Sync::WaitGroup->new;
+    my $wg = Go::WaitGroup->new;
     
     $wg->add(2);
     
@@ -1111,9 +1111,9 @@ class TestCase::IO::Socket::IP {
     my $stop_server_ch = Go->make;
     
     my $port_ref = [-1];
-    Go->go([$wg : Go::Sync::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -1139,13 +1139,13 @@ class TestCase::IO::Socket::IP {
       eval { $server_socket->accept(Go->bg); }
     });
     
-    Go->go([$wg : Go::Sync::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
       
       $wait_server_start_ch->read;
       
       my $port = $port_ref->[0];
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -1176,16 +1176,16 @@ class TestCase::IO::Socket::IP {
     
     my $success_ref = [1];
     
-    my $wg = Go::Sync::WaitGroup->new;
+    my $wg = Go::WaitGroup->new;
     
     $wg->add(2);
     
     my $wait_server_start_ch = Go->make;
     
     my $port_ref = [-1];
-    Go->go([$wg : Go::Sync::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel] method : void () {
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -1217,11 +1217,11 @@ class TestCase::IO::Socket::IP {
       }
     });
     
-    Go->go([$wg : Go::Sync::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel] method : void () {
       
       $wait_server_start_ch->read;
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -1267,11 +1267,11 @@ class TestCase::IO::Socket::IP {
   static method ipv6_extra : int () {
     my $success_ref = [0];
     
-    my $wg = Go::Sync::WaitGroup->new;
+    my $wg = Go::WaitGroup->new;
     $wg->add(1);
     
-    Go->go([$success_ref : int[], $wg : Go::Sync::WaitGroup] method : void () {
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+    Go->go([$success_ref : int[], $wg : Go::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       $success_ref->[0] = 1;
@@ -1383,7 +1383,7 @@ class TestCase::IO::Socket::IP {
     
     my $success_ref = [1];
     
-    my $wg = Go::Sync::WaitGroup->new;
+    my $wg = Go::WaitGroup->new;
     
     $wg->add(2);
     
@@ -1393,9 +1393,9 @@ class TestCase::IO::Socket::IP {
     my $port_ref = [-1];
     
     # Server goroutine
-    Go->go([$wg : Go::Sync::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel, $success_ref : int[]] method : void () {
+    Go->go([$wg : Go::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel, $success_ref : int[]] method : void () {
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -1471,13 +1471,13 @@ class TestCase::IO::Socket::IP {
     });
     
     # Client goroutine
-    Go->go([$wg : Go::Sync::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
       
       $wait_server_start_ch->read;
       
       my $port = $port_ref->[0];
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -1563,7 +1563,7 @@ class TestCase::IO::Socket::IP {
     
     my $success_ref = [1];
     
-    my $wg = Go::Sync::WaitGroup->new;
+    my $wg = Go::WaitGroup->new;
     
     $wg->add(2);
     
@@ -1573,9 +1573,9 @@ class TestCase::IO::Socket::IP {
     my $port_ref = [-1];
     
     # Server goroutine
-    Go->go([$wg : Go::Sync::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel, $success_ref : int[]] method : void () {
+    Go->go([$wg : Go::WaitGroup, $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel, $success_ref : int[]] method : void () {
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -1613,13 +1613,13 @@ class TestCase::IO::Socket::IP {
     });
     
     # Client goroutine
-    Go->go([$wg : Go::Sync::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+    Go->go([$wg : Go::WaitGroup, $success_ref : int[], $port_ref : int[], $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
       
       $wait_server_start_ch->read;
       
       my $port = $port_ref->[0];
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -1668,11 +1668,11 @@ class TestCase::IO::Socket::IP {
     
     my $success_ref = [1];
     
-    my $wg = Go::Sync::WaitGroup->new;
+    my $wg = Go::WaitGroup->new;
     $wg->add(1);
-    Go->go([$success_ref : int[], $wg : Go::Sync::WaitGroup] method : void () {
+    Go->go([$success_ref : int[], $wg : Go::WaitGroup] method : void () {
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -1743,11 +1743,11 @@ class TestCase::IO::Socket::IP {
     
     my $success_ref = [1];
     
-    my $wg = Go::Sync::WaitGroup->new;
+    my $wg = Go::WaitGroup->new;
     $wg->add(1);
-    Go->go([$success_ref : int[], $wg : Go::Sync::WaitGroup] method : void () {
+    Go->go([$success_ref : int[], $wg : Go::WaitGroup] method : void () {
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -1818,11 +1818,11 @@ class TestCase::IO::Socket::IP {
     
     my $success_ref = [1];
     
-    my $wg = Go::Sync::WaitGroup->new;
+    my $wg = Go::WaitGroup->new;
     $wg->add(1);
-    Go->go([$success_ref : int[], $wg : Go::Sync::WaitGroup] method : void () {
+    Go->go([$success_ref : int[], $wg : Go::WaitGroup] method : void () {
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -1893,11 +1893,11 @@ class TestCase::IO::Socket::IP {
     
     my $success_ref = [1];
     
-    my $wg = Go::Sync::WaitGroup->new;
+    my $wg = Go::WaitGroup->new;
     $wg->add(1);
-    Go->go([$success_ref : int[], $wg : Go::Sync::WaitGroup] method : void () {
+    Go->go([$success_ref : int[], $wg : Go::WaitGroup] method : void () {
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -1936,11 +1936,11 @@ class TestCase::IO::Socket::IP {
     
     my $success_ref = [1];
     
-    my $wg = Go::Sync::WaitGroup->new;
+    my $wg = Go::WaitGroup->new;
     $wg->add(1);
-    Go->go([$success_ref : int[], $wg : Go::Sync::WaitGroup] method : void () {
+    Go->go([$success_ref : int[], $wg : Go::WaitGroup] method : void () {
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       
@@ -2005,11 +2005,11 @@ class TestCase::IO::Socket::IP {
     
     my $success_ref = [1];
     
-    my $wg = Go::Sync::WaitGroup->new;
+    my $wg = Go::WaitGroup->new;
     $wg->add(1);
-    Go->go([$success_ref : int[], $wg : Go::Sync::WaitGroup] method : void () {
+    Go->go([$success_ref : int[], $wg : Go::WaitGroup] method : void () {
       
-      Fn->defer([$wg : Go::Sync::WaitGroup] method : void () {
+      Fn->defer([$wg : Go::WaitGroup] method : void () {
         $wg->done;
       });
       

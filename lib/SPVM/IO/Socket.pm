@@ -192,7 +192,7 @@ Exceptions:
 
 Exceptions thrown by L<Sys#connect> method could be thrown.
 
-Exceptions thrown by L<Go::OS::Poll#write|SPVM:Go::OS::Poll/"write"> method could be thrown.
+Exceptions thrown by L<Go::Poll#write|SPVM:Go::Poll/"write"> method could be thrown.
 
 =head2 bind
 
@@ -232,7 +232,7 @@ Exceptions:
 
 Exceptions thrown by L<Sys#accept|SPVM::Sys|/"accept"> method could be thrown.
 
-Exceptions thrown by L<Go::OS::Poll#read|SPVM:Go::OS::Poll/"read"> method could be thrown.
+Exceptions thrown by L<Go::Poll#read|SPVM:Go::Poll/"read"> method could be thrown.
 
 =head2 shutdown
 
@@ -270,7 +270,7 @@ Exceptions:
 
 Exceptions thrown by L<Sys#recvfrom|SPVM::Sys/"recvfrom"> method could be thrown.
 
-Exceptions thrown by L<Go::OS::Poll#read|SPVM:Go::OS::Poll/"read"> method could be thrown.
+Exceptions thrown by L<Go::Poll#read|SPVM:Go::Poll/"read"> method could be thrown.
 
 =head2 sendto
 
@@ -284,7 +284,7 @@ Exceptions:
 
 Exceptions thrown by L<Sys#sendto|SPVM::Sys/"sendto"> method could be thrown.
 
-Exceptions thrown by L<Go::OS::Poll#write|SPVM:Go::OS::Poll/"write"> method could be thrown.
+Exceptions thrown by L<Go::Poll#write|SPVM:Go::Poll/"write"> method could be thrown.
 
 =head2 recv
 
