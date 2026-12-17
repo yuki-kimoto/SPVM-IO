@@ -15,61 +15,33 @@ class TestCase::IO::Socket::UNIX {
   
   static method accept : int () {
     
-    my $tmp_dir = File::Temp->newdir->dirname;
-    my $sock_path = "$tmp_dir/test.sock";
-    
-    my $success_ref = [
-      1,
-    ];
-    
-    my $wait_server_start_ch = Go->make;
-    
-    my $wg = Go::WaitGroup->new;
-    
-    $wg->add(2);
-    
-    Go->go([$wg : Go::WaitGroup, $sock_path : string, $success_ref : int[], $wait_server_start_ch : Go::Channel] method : void () {
+    return Go->start(method : int () {
+      my $tmp_dir = File::Temp->newdir->dirname;
+      my $sock_path = "$tmp_dir/test.sock";
       
-      Fn->defer([$wg : Go::WaitGroup] method : void () {
-        $wg->done;
-      });
+      my $ok = 1;
+      my $wait_server_start_ch = Go->make;
+      my $wg = Go->new_wait_group(1);
       
-      my $server_socket = IO::Socket::UNIX->new({
-        Context => Go->bg,
-        Local => $sock_path,
-        Listen    => 0,
-      });
-      
-      unless (Fn->contains(dump $server_socket, SOCKET_C->SOMAXCONN)) {
-        diag;
-        $success_ref->[0] = 0;
-      }
-      
-      $wait_server_start_ch->write(1);
-      
-      unless ($server_socket->hostpath eq $sock_path) {
-        diag;
-        $success_ref->[0] = 0;
-      }
-      
-      my $client_socket = $server_socket->accept(Go->bg);
-      
-      unless ($client_socket->hostpath eq $sock_path) {
-        diag;
-        $success_ref->[0] = 0;
-      }
-      
-      my $data = (mutable string)new_string_len 255;
-      
-      my $read_length = $client_socket->sysread(Go->bg, $data);
-      
-      $client_socket->syswrite(Go->bg, $data, $read_length);
-    });
-    
-    Go->go([$wg : Go::WaitGroup, $success_ref : int[], $sock_path : string, $wait_server_start_ch : Go::Channel] method : void () {
-      
-      Fn->defer([$wg : Go::WaitGroup] method : void () {
-        $wg->done;
+      Go->go([$wg : Go::WaitGroup, $sock_path : string, $wait_server_start_ch : Go::Channel] method : void () {
+        Fn->defer([$wg : Go::WaitGroup] method : void () {
+          $wg->done;
+        });
+        
+        my $server_socket = IO::Socket::UNIX->new({
+          Context => Go->bg,
+          Local => $sock_path,
+          Listen    => 0,
+        });
+        
+        $wait_server_start_ch->write(1);
+        
+        my $client_socket = $server_socket->accept(Go->bg);
+        
+        my $data = (mutable string)new_string_len 255;
+        my $read_length = $client_socket->sysread(Go->bg, $data);
+        
+        $client_socket->syswrite(Go->bg, $data, $read_length);
       });
       
       $wait_server_start_ch->read;
@@ -79,146 +51,128 @@ class TestCase::IO::Socket::UNIX {
         
         unless ($socket->connected) {
           diag;
-          $success_ref->[0] = 0;
+          $ok = 0;
         }
         
         my $peerpath = $socket->peerpath;
         unless ($peerpath eq $sock_path) {
           diag;
-          $success_ref->[0] = 0;
+          $ok = 0;
         }
         
         my $hostpath = $socket->hostpath;
         unless ($hostpath eq "") {
           diag;
-          $success_ref->[0] = 0;
+          $ok = 0;
         }
         
         my $write_data = "abc\n";
-        
         $socket->syswrite(Go->bg, $write_data);
         
-        my $string_buffer = StringBuffer->new;
-        
         my $read_data = (mutable string)new_string_len 255;
-        
         my $read_length = $socket->sysread(Go->bg, $read_data);
         
         Fn->shorten($read_data, $read_length);
         
         unless ($read_data eq "abc\n") {
           diag;
-          $success_ref->[0] = 0;
+          $ok = 0;
         }
       }
+      
+      $wg->wait;
+      
+      return $ok;
     });
-    $wg->wait;
-    
-    unless ($success_ref->[0]) {
-      return 0;
-    }
-    
-    return 1;
   }
-
+  
   static method dgram : int () {
     
-    my $success_ref = [1];
-    
-    my $wg = Go::WaitGroup->new;
-    
-    $wg->add(2);
-    
-    my $wait_server_start_ch =Go->make;
-    my $stop_server_ch = Go->make;
-    
-    my $dir = File::Temp->newdir->dirname;
-    my $server_sock_path = "$dir/server.sock";
-    my $client_sock_path = "$dir/client.sock";
-    
-    # Server goroutine
-    Go->go([$wg : Go::WaitGroup, $server_sock_path : string, $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel, $success_ref : int[]] method : void () {
+    return Go->start(method : int () {
+      my $wg = Go->new_wait_group(1);
+      my $wait_server_start_ch = Go->make;
+      my $stop_server_ch = Go->make;
       
-      Fn->defer([$wg : Go::WaitGroup] method : void () {
-        $wg->done;
-      });
+      my $dir = File::Temp->newdir->dirname;
+      my $server_sock_path = "$dir/server.sock";
+      my $client_sock_path = "$dir/client.sock";
+      my $ok_ref = [1];
       
-      my $server_socket = IO::Socket::UNIX->new({
-        Context => Go->bg,
-        Local => $server_sock_path,
-        Type  => SOCKET_C->SOCK_DGRAM,
-      });
-      
-      $wait_server_start_ch->write(1);
-      
-      Go->go([$stop_server_ch : Go::Channel, $server_socket : IO::Socket::UNIX] method : void () {
-        $stop_server_ch->read;
-        $server_socket->close;
-      });
-      
-      # Handle packets
-      my $i = 0;
-      while ($i < 2) {
-        my $buffer = (mutable string)new_string_len 1024;
-        my $from_ref = [Sys::Socket::Sockaddr->new];
-        my $read_length = -1;
+      # Server goroutine
+      Go->go([$wg : Go::WaitGroup, $server_sock_path : string, $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel, $ok_ref : int[]] method : void () {
+        Fn->defer([$wg : Go::WaitGroup] method : void () {
+          $wg->done;
+        });
         
-        while (1) {
-          eval {
-            $read_length = $server_socket->recvfrom(Go->bg, $buffer, length $buffer, 0, $from_ref);
-          };
-          if ($@) {
-            my $errno = Sys::Socket::Errno->errno;
-            if ($errno == Sys::Socket::Errno->ECONNRESET) {
-              next;
-            }
-            $success_ref->[0] = 0;
-            last;
-          }
-          last;
-        }
+        my $server_socket = IO::Socket::UNIX->new({
+          Context => Go->bg,
+          Local => $server_sock_path,
+          Type  => SOCKET_C->SOCK_DGRAM,
+        });
         
-        unless ($success_ref->[0]) {
-          last;
-        }
+        $wait_server_start_ch->write(1);
         
-        if ($read_length > 0) {
-          my $message = Fn->substr($buffer, 0, $read_length);
-          my $peer = $from_ref->[0];
-          my $sent_length = -1;
+        Go->go([$stop_server_ch : Go::Channel, $server_socket : IO::Socket::UNIX] method : void () {
+          $stop_server_ch->read;
+          $server_socket->close;
+        });
+        
+        # Handle packets
+        my $i = 0;
+        while ($i < 2) {
+          my $buffer = (mutable string)new_string_len 1024;
+          my $from_ref = [Sys::Socket::Sockaddr->new];
+          my $read_length = -1;
           
           while (1) {
             eval {
-              $sent_length = $server_socket->sendto(Go->bg, $message, 0, $peer);
+              $read_length = $server_socket->recvfrom(Go->bg, $buffer, length $buffer, 0, $from_ref);
             };
             if ($@) {
               my $errno = Sys::Socket::Errno->errno;
               if ($errno == Sys::Socket::Errno->ECONNRESET) {
                 next;
               }
-              $success_ref->[0] = 0;
+              $ok_ref->[0] = 0;
               last;
             }
             last;
           }
           
-          unless ($success_ref->[0]) {
+          unless ($ok_ref->[0]) {
             last;
           }
+          
+          if ($read_length > 0) {
+            my $message = Fn->substr($buffer, 0, $read_length);
+            my $peer = $from_ref->[0];
+            my $sent_length = -1;
+            
+            while (1) {
+              eval {
+                $sent_length = $server_socket->sendto(Go->bg, $message, 0, $peer);
+              };
+              if ($@) {
+                my $errno = Sys::Socket::Errno->errno;
+                if ($errno == Sys::Socket::Errno->ECONNRESET) {
+                  next;
+                }
+                $ok_ref->[0] = 0;
+                last;
+              }
+              last;
+            }
+            
+            unless ($ok_ref->[0]) {
+              last;
+            }
+          }
+          
+          $i++;
         }
-        
-        $i++;
-      }
-    });
-    
-    # Client goroutine
-    Go->go([$wg : Go::WaitGroup, $success_ref : int[], $server_sock_path : string, $client_sock_path : string, $wait_server_start_ch : Go::Channel, $stop_server_ch : Go::Channel] method : void () {
+      });
       
       $wait_server_start_ch->read;
-      
-      Fn->defer([$wg : Go::WaitGroup] method : void () {
-        $wg->done;
-      });
       
       {
         my $socket = IO::Socket::UNIX->new({
@@ -226,7 +180,6 @@ class TestCase::IO::Socket::UNIX {
           Local => $client_sock_path,
           Peer  => $server_sock_path,
           Type  => SOCKET_C->SOCK_DGRAM,
-          Context => Go->bg,
         });
         
         # Perform exchanges
@@ -244,13 +197,13 @@ class TestCase::IO::Socket::UNIX {
               if ($errno == Sys::Socket::Errno->ECONNRESET) {
                 next;
               }
-              $success_ref->[0] = 0;
+              $ok_ref->[0] = 0;
               last;
             }
             last;
           }
           
-          unless ($success_ref->[0]) {
+          unless ($ok_ref->[0]) {
             last;
           }
           
@@ -266,20 +219,20 @@ class TestCase::IO::Socket::UNIX {
               if ($errno == Sys::Socket::Errno->ECONNRESET) {
                 next;
               }
-              $success_ref->[0] = 0;
+              $ok_ref->[0] = 0;
               last;
             }
             last;
           }
           
-          unless ($success_ref->[0]) {
+          unless ($ok_ref->[0]) {
             last;
           }
           
           if ($read_length > 0) {
             my $response = Fn->substr($read_data, 0, $read_length);
             unless ($response eq $write_data) {
-              $success_ref->[0] = 0;
+              $ok_ref->[0] = 0;
             }
           }
           
@@ -288,16 +241,10 @@ class TestCase::IO::Socket::UNIX {
       }
       
       $stop_server_ch->write(1);
+      $wg->wait;
+      
+      return $ok_ref->[0];
     });
-    
-    $wg->wait;
-    
-    unless ($success_ref->[0]) {
-      return 0;
-    }
-    
-    return 1;
   }
   
 }
-

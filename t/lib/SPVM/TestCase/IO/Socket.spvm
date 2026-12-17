@@ -10,11 +10,7 @@ class TestCase::IO::Socket {
   
   static method fileno : int () {
     
-    my $success_ref = [0];
-    
-    Go->go([$success_ref : int[]] method : void () {
-      $success_ref->[0] = 1;
-      
+    return Go->start(method : int () {
       my $server = Test::Server::Echo->new;
       
       Fn->defer([$server :  Test::Server::Echo] method : void () {
@@ -35,27 +31,16 @@ class TestCase::IO::Socket {
       
       unless ($fileno > 2) {
         diag $fileno;
-        $success_ref->[0] = 0;
-        return;
+        return 0;
       }
       
+      return 1;
     });
-    Go->gosched;
-    
-    unless ($success_ref->[0]) {
-      return 0;
-    }
-    
-    return 1;
   }
   
   static method shutdown : int () {
     
-    my $success_ref = [0];
-    
-    Go->go([$success_ref : int[]] method : void () {
-      $success_ref->[0] = 1;
-      
+    return Go->start(method : int () {
       my $server = Test::Server::Echo->new;
       
       Fn->defer([$server :  Test::Server::Echo] method : void () {
@@ -76,23 +61,13 @@ class TestCase::IO::Socket {
         $socket->shutdown(SOCKET->SHUT_WR);
       }
       
+      return 1;
     });
-    Go->gosched;
-    
-    unless ($success_ref->[0]) {
-      return 0;
-    }
-    
-    return 1;
   }
   
   static method close : int () {
     
-    my $success_ref = [0];
-    
-    Go->go([$success_ref : int[]] method : void () {
-      $success_ref->[0] = 1;
-      
+    return Go->start(method : int () {
       my $server = Test::Server::Echo->new;
       
       Fn->defer([$server :  Test::Server::Echo] method : void () {
@@ -113,23 +88,13 @@ class TestCase::IO::Socket {
         $socket->close;
       }
       
+      return 1;
     });
-    Go->gosched;
-    
-    unless ($success_ref->[0]) {
-      return 0;
-    }
-    
-    return 1;
   }
   
   static method send_recv : int () {
     
-    my $success_ref = [0];
-    
-    Go->go([$success_ref : int[]] method : void () {
-      $success_ref->[0] = 1;
-      
+    return Go->start(method : int () {
       my $server = Test::Server::Echo->new;
       
       Fn->defer([$server :  Test::Server::Echo] method : void () {
@@ -158,8 +123,7 @@ class TestCase::IO::Socket {
         
         unless ($recv_length > 0 && $recv_length < 1000) {
           diag $recv_length;
-          $success_ref->[0] = 0;
-          return;
+          return 0;
         }
         
         Fn->shorten_null_char($recv_buffer);
@@ -168,33 +132,22 @@ class TestCase::IO::Socket {
         
         unless (Fn->contains($content, "HTTP")) {
           diag dump $content;
-          $success_ref->[0] = 0;
-          return;
+          return 0;
         }
         
         unless (Fn->contains($content, "hello")) {
           diag dump $content;
-          $success_ref->[0] = 0;
-          return;
+          return 0;
         }
       }
+      
+      return 1;
     });
-    Go->gosched;
-    
-    unless ($success_ref->[0]) {
-      return 0;
-    }
-    
-    return 1;
   }
   
   static method extra : int () {
     
-    my $success_ref = [0];
-    
-    Go->go([$success_ref : int[]] method : void () {
-      $success_ref->[0] = 1;
-      
+    return Go->start(method : int () {
       my $server = Test::Server::Echo->new;
       
       Fn->defer([$server :  Test::Server::Echo] method : void () {
@@ -223,8 +176,7 @@ class TestCase::IO::Socket {
         
         unless ($recv_length > 0 && $recv_length < 1000) {
           diag $recv_length;
-          $success_ref->[0] = 0;
-          return;
+          return 0;
         }
         
         Fn->shorten_null_char($recv_buffer);
@@ -233,14 +185,12 @@ class TestCase::IO::Socket {
         
         unless (Fn->contains($content, "HTTP")) {
           diag dump $content;
-          $success_ref->[0] = 0;
-          return;
+          return 0;
         }
         
         unless (Fn->contains($content, "hello")) {
           diag dump $content;
-          $success_ref->[0] = 0;
-          return;
+          return 0;
         }
       }
       
@@ -260,8 +210,7 @@ class TestCase::IO::Socket {
         
         unless ($recv_length > 0 && $recv_length < 1000) {
           diag $recv_length;
-          $success_ref->[0] = 0;
-          return;
+          return 0;
         }
         
         Fn->shorten_null_char($recv_buffer);
@@ -270,14 +219,12 @@ class TestCase::IO::Socket {
         
         unless (Fn->contains($content, "HTTP")) {
           diag dump $content;
-          $success_ref->[0] = 0;
-          return;
+          return 0;
         }
         
         unless (Fn->contains($content, "hello")) {
           diag dump $content;
-          $success_ref->[0] = 0;
-          return;
+          return 0;
         }
         
         $socket->close;
@@ -299,8 +246,7 @@ class TestCase::IO::Socket {
         
         unless ($recv_length > 0 && $recv_length < 1000) {
           diag $recv_length;
-          $success_ref->[0] = 0;
-          return;
+          return 0;
         }
         
         Fn->shorten_null_char($recv_buffer);
@@ -309,8 +255,7 @@ class TestCase::IO::Socket {
         
         unless (Fn->contains($content, "hello")) {
           diag dump $content;
-          $success_ref->[0] = 0;
-          return;
+          return 0;
         }
       }
       
@@ -329,8 +274,7 @@ class TestCase::IO::Socket {
         
         unless ($recv_length > 0 && $recv_length < 1000) {
           diag $recv_length;
-          $success_ref->[0] = 0;
-          return;
+          return 0;
         }
         
         Fn->shorten_null_char($recv_buffer);
@@ -339,27 +283,17 @@ class TestCase::IO::Socket {
         
         unless (Fn->contains($content, "hello")) {
           diag dump $content;
-          $success_ref->[0] = 0;
-          return;
+          return 0;
         }
       }
+      
+      return 1;
     });
-    Go->gosched;
-    
-    unless ($success_ref->[0]) {
-      return 0;
-    }
-    
-    return 1;
   }
   
   static method set_blocking : int () {
     
-    my $success_ref = [0];
-    
-    Go->go([$success_ref : int[]] method : void () {
-      $success_ref->[0] = 1;
-      
+    return Go->start(method : int () {
       my $server = Test::Server::Echo->new;
       
       Fn->defer([$server :  Test::Server::Echo] method : void () {
@@ -380,26 +314,16 @@ class TestCase::IO::Socket {
       
       unless ($@) {
         diag;
-        $success_ref->[0] = 0;
-        return;
+        return 0;
       }
+      
+      return 1;
     });
-    Go->gosched;
-    
-    unless ($success_ref->[0]) {
-      return 0;
-    }
-    
-    return 1;
   }
   
   static method connected : int () {
     
-    my $success_ref = [0];
-    
-    Go->go([$success_ref : int[]] method : void () {
-      $success_ref->[0] = 1;
-      
+    return Go->start(method : int () {
       my $server = Test::Server::Echo->new;
       
       Fn->defer([$server :  Test::Server::Echo] method : void () {
@@ -421,25 +345,17 @@ class TestCase::IO::Socket {
         
         unless ($connected) {
           diag;
-          $success_ref->[0] = 0;
-          return;
+          return 0;
         }
         
         unless ($connected isa Sys::Socket::Sockaddr) {
           diag;
-          $success_ref->[0] = 0;
-          return;
+          return 0;
         }
       }
       
+      return 1;
     });
-    Go->gosched;
-    
-    unless ($success_ref->[0]) {
-      return 0;
-    }
-    
-    return 1;
   }
   
   static method atmark : int () {
@@ -447,11 +363,7 @@ class TestCase::IO::Socket {
       warn "[Skip Test]Windows do not support atmark method.";
     }
     else {
-      my $success_ref = [0];
-      
-      Go->go([$success_ref : int[]] method : void () {
-        $success_ref->[0] = 1;
-        
+      return Go->start(method : int () {
         my $server = Test::Server::Echo->new;
         
         Fn->defer([$server :  Test::Server::Echo] method : void () {
@@ -473,20 +385,15 @@ class TestCase::IO::Socket {
           
           unless ($ret == 0) {
             diag;
-            $success_ref->[0] = 0;
-            return;
+            return 0;
           }
         }
+        
+        return 1;
       });
-      Go->gosched;
-      
-      unless ($success_ref->[0]) {
-        return 0;
-      }
     }
     
     return 1;
   }
   
 }
-

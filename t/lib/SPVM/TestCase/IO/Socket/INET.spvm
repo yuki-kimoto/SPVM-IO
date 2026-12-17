@@ -9,17 +9,8 @@ class TestCase::IO::Socket::INET {
   use Test::Server::Echo;
   
   static method basic : int () {
-    my $success_ref = [0];
     
-    my $wg = Go::WaitGroup->new;
-    $wg->add(1);
-    
-    Go->go([$success_ref : int[], $wg : Go::WaitGroup] method : void () {
-      Fn->defer([$wg : Go::WaitGroup] method : void () {
-        $wg->done;
-      });
-      $success_ref->[0] = 1;
-      
+    return Go->start(method : int () {
       my $server = Test::Server::Echo->new;
       
       Fn->defer([$server : Test::Server::Echo] method : void () {
@@ -39,8 +30,7 @@ class TestCase::IO::Socket::INET {
         
         unless ($socket is_type IO::Socket::IP) {
           diag "socket type check failed";
-          $success_ref->[0] = 0;
-          return;
+          return 0;
         }
         
         my $write_date = "GET /hello HTTP/1.0\r\nHost: $host\r\n\r\n";
@@ -54,8 +44,7 @@ class TestCase::IO::Socket::INET {
         
         unless ($read_length > 0 && $read_length < 1000) {
           diag $read_length;
-          $success_ref->[0] = 0;
-          return;
+          return 0;
         }
         
         Fn->shorten_null_char($read_date);
@@ -64,26 +53,19 @@ class TestCase::IO::Socket::INET {
         
         unless (Fn->contains($content, "HTTP")) {
           diag dump $content;
-          $success_ref->[0] = 0;
-          return;
+          return 0;
         }
         
         unless (Fn->contains($content, "hello")) {
           diag dump $content;
-          $success_ref->[0] = 0;
-          return;
+          return 0;
         }
         
         $socket->close;
       }
+      
+      return 1;
     });
-    $wg->wait;
-    
-    unless ($success_ref->[0]) {
-      return 0;
-    }
-    
-    return 1;
   }
   
 }
