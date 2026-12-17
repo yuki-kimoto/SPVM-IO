@@ -6,6 +6,8 @@ class TestCase::IO::Select {
   use Sys::IO::Constant as IO;
   use IO::Socket::IP;
   use Sys::Socket::Constant as SOCKET;
+  use Go;
+  use Go::WaitGroup;
   use Test::Server::Echo;
 
   static method add : int () {
@@ -209,31 +211,28 @@ class TestCase::IO::Select {
   }
   
   static method select_with_server : int () {
-    my $success_ref = [0];
     
-    my $wg = Go::WaitGroup->new;
-    $wg->add(1);
-    
-    Go->go([$success_ref : int[], $wg : Go::WaitGroup] method : void () {
-      Fn->defer([$wg : Go::WaitGroup] method : void () {
-        $wg->done;
-      });
-      $success_ref->[0] = 1;
-      
+    return Go->start(method : int () {
       my $server = Test::Server::Echo->new;
       
       Fn->defer([$server : Test::Server::Echo] method : void () {
         $server->stop;
       });
       
-      Go->go([$server : Test::Server::Echo] method : void () {
+      my $wg = Go->new_wait_group(1);
+      
+      Go->go([$server : Test::Server::Echo, $wg : Go::WaitGroup] method : void () {
+        Fn->defer([$wg : Go::WaitGroup] method : void () {
+          $wg->done;
+        });
+        
         $server->start;
       });
       
       $server->wait_start;
       my $port = $server->port;
       
-      # Basic
+      # Run basic select checks against echo server
       {
         my $host = "127.0.0.1";
         
@@ -255,14 +254,12 @@ class TestCase::IO::Select {
         
         unless (@$can_write_fds) {
           diag "can_write failed";
-          $success_ref->[0] = 0;
-          return;
+          return 0;
         }
         
         if (@$has_exception_fds) {
           diag "has_exception failed";
-          $success_ref->[0] = 0;
-          return;
+          return 0;
         }
         
         for my $socket (@$sockets) {
@@ -288,8 +285,7 @@ class TestCase::IO::Select {
           
           unless ($recv_length > 0 && $recv_length < 1000) {
             diag $recv_length;
-            $success_ref->[0] = 0;
-            return;
+            return 0;
           }
           
           Fn->shorten_null_char($recv_buffer);
@@ -298,24 +294,17 @@ class TestCase::IO::Select {
           
           unless (Fn->contains($content, "HTTP")) {
             diag dump $content;
-            $success_ref->[0] = 0;
-            return;
+            return 0;
           }
           
           unless (Fn->contains($content, "hello")) {
             diag dump $content;
-            $success_ref->[0] = 0;
-            return;
+            return 0;
           }
         }
       }
+      
+      return 1;
     });
-    $wg->wait;
-    
-    unless ($success_ref->[0]) {
-      return 0;
-    }
-    
-    return 1;
   }
 }
