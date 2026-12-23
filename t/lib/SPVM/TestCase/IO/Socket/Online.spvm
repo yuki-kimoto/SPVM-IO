@@ -26,7 +26,8 @@ class TestCase::IO::Socket::Online {
       my $send_buffer = "GET /get HTTP/1.0\r\nHost: httpbin.org\r\n\r\n";
       $socket->send(Go->bg, $send_buffer);
       
-      my $recv_buffer = (mutable string)new_string_len 100;
+      my $recv_buffer_length = 100;
+      my $recv_buffer = (mutable string)new_string_len $recv_buffer_length;
       while (1) {
         my $recv_length = $socket->recv(Go->bg, $recv_buffer);
         
@@ -34,7 +35,7 @@ class TestCase::IO::Socket::Online {
           die "Read error";
         }
         
-        if ($recv_length < length $recv_buffer) {
+        if ($recv_length == 0 || $recv_length < $recv_buffer_length) {
           last;
         }
       }
@@ -55,11 +56,12 @@ class TestCase::IO::Socket::Online {
       my $send_buffer = "GET /get HTTP/1.0\r\nHost: httpbin.org\r\n\r\n";
       $socket->send(Go->bg, $send_buffer);
       
-      my $recv_buffer = (mutable string)new_string_len 100;
+      my $recv_buffer_length = 100;
+      my $recv_buffer = (mutable string)new_string_len $recv_buffer_length;
       while (1) {
         my $recv_length = $socket->recv(Go->bg, $recv_buffer);
         if ($recv_length < 0) { die "Read error"; }
-        if ($recv_length < length $recv_buffer) { last; }
+        if ($recv_length == 0 || $recv_length < $recv_buffer_length) { last; }
       }
       
       $socket->close;
@@ -79,11 +81,12 @@ class TestCase::IO::Socket::Online {
       my $send_buffer = "GET /get HTTP/1.0\r\nHost: httpbin.org\r\n\r\n";
       $socket->send(Go->bg, $send_buffer);
       
-      my $recv_buffer = (mutable string)new_string_len 100;
+      my $recv_buffer_length = 100;
+      my $recv_buffer = (mutable string)new_string_len $recv_buffer_length;
       while (1) {
         my $recv_length = $socket->recv(Go->bg, $recv_buffer);
         if ($recv_length < 0) { die "Read error"; }
-        if ($recv_length < length $recv_buffer) { last; }
+        if ($recv_length == 0 || $recv_length < $recv_buffer_length) { last; }
       }
       
       $socket->close;
@@ -101,11 +104,12 @@ class TestCase::IO::Socket::Online {
       my $send_buffer = "GET /get HTTP/1.0\r\nHost: httpbin.org\r\n\r\n";
       $socket->send(Go->bg, $send_buffer);
       
-      my $recv_buffer = (mutable string)new_string_len 100;
+      my $recv_buffer_length = 100;
+      my $recv_buffer = (mutable string)new_string_len $recv_buffer_length;
       while (1) {
         my $recv_length = $socket->recv(Go->bg, $recv_buffer);
         if ($recv_length < 0) { die "Read error"; }
-        if ($recv_length < length $recv_buffer) { last; }
+        if ($recv_length == 0 || $recv_length < $recv_buffer_length) { last; }
       }
       
       $socket->close;
@@ -123,11 +127,12 @@ class TestCase::IO::Socket::Online {
       my $send_buffer = "GET /get HTTP/1.0\r\nHost: httpbin.org\r\n\r\n";
       $socket->send(Go->bg, $send_buffer);
       
-      my $recv_buffer = (mutable string)new_string_len 100;
+      my $recv_buffer_length = 100;
+      my $recv_buffer = (mutable string)new_string_len $recv_buffer_length;
       while (1) {
         my $recv_length = $socket->recv(Go->bg, $recv_buffer);
         if ($recv_length < 0) { die "Read error"; }
-        if ($recv_length < length $recv_buffer) { last; }
+        if ($recv_length == 0 || $recv_length < $recv_buffer_length) { last; }
       }
       
       return 1;
@@ -163,11 +168,12 @@ class TestCase::IO::Socket::Online {
         my $send_buffer = "GET /get HTTP/1.0\r\nHost: httpbin.org\r\n\r\n";
         $socket->send(Go->bg, $send_buffer);
         
-        my $recv_buffer = (mutable string)new_string_len 100;
+        my $recv_buffer_length = 100;
+        my $recv_buffer = (mutable string)new_string_len $recv_buffer_length;
         while (1) {
           my $recv_length = $socket->recv(Go->bg, $recv_buffer);
           if ($recv_length < 0) { die "Read error"; }
-          if ($recv_length < length $recv_buffer) { last; }
+          if ($recv_length == 0 || $recv_length < $recv_buffer_length) { last; }
         }
         $socket->close;
       });
@@ -179,11 +185,12 @@ class TestCase::IO::Socket::Online {
         my $send_buffer = "GET /get HTTP/1.0\r\nHost: httpbin.org\r\n\r\n";
         $socket->send(Go->bg, $send_buffer);
         
-        my $recv_buffer = (mutable string)new_string_len 100;
+        my $recv_buffer_length = 100;
+        my $recv_buffer = (mutable string)new_string_len $recv_buffer_length;
         while (1) {
           my $recv_length = $socket->recv(Go->bg, $recv_buffer);
           if ($recv_length < 0) { die "Read error"; }
-          if ($recv_length < length $recv_buffer) { last; }
+          if ($recv_length == 0 || $recv_length < $recv_buffer_length) { last; }
         }
         $socket->close;
       });
