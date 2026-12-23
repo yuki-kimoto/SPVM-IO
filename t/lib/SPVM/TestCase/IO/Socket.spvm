@@ -112,23 +112,23 @@ class TestCase::IO::Socket {
         my $host = "127.0.0.1";
         my $socket = IO::Socket::IP->new({Context => Go->bg, PeerAddr => $host, PeerPort => $port});
         
-        my $send_buffer = "GET /hello HTTP/1.0\r\nHost: $host\r\n\r\n";
-        $socket->syswrite(Go->bg, $send_buffer);
+        my $write_buffer = "GET /hello HTTP/1.0\r\nHost: $host\r\n\r\n";
+        $socket->syswrite(Go->bg, $write_buffer);
         
         $socket->shutdown(SOCKET->SHUT_WR);
         
-        my $recv_buffer = (mutable string)new_string_len 1000;
+        my $read_buffer = (mutable string)new_string_len 1000;
         
-        my $recv_length = $socket->sysread(Go->bg, $recv_buffer);
+        my $read_length = $socket->sysread(Go->bg, $read_buffer);
         
-        unless ($recv_length > 0 && $recv_length < 1000) {
-          diag $recv_length;
+        unless ($read_length > 0 && $read_length < 1000) {
+          diag $read_length;
           return 0;
         }
         
-        Fn->shorten_null_char($recv_buffer);
+        Fn->shorten_null_char($read_buffer);
         
-        my $content = $recv_buffer;
+        my $content = $read_buffer;
         
         unless (Fn->contains($content, "HTTP")) {
           diag dump $content;
@@ -165,23 +165,23 @@ class TestCase::IO::Socket {
         my $host = "127.0.0.1";
         my $socket = IO::Socket::IP->new({Context => Go->bg, PeerAddr => $host, PeerPort => $port});
         
-        my $send_buffer = "GET /hello HTTP/1.0\r\nHost: $host\r\n\r\n";
-        $socket->syswrite(Go->bg, $send_buffer);
+        my $write_buffer = "GET /hello HTTP/1.0\r\nHost: $host\r\n\r\n";
+        $socket->syswrite(Go->bg, $write_buffer);
         
         $socket->shutdown(SOCKET->SHUT_WR);
         
-        my $recv_buffer = (mutable string)new_string_len 1000;
+        my $read_buffer = (mutable string)new_string_len 1000;
         
-        my $recv_length = $socket->sysread(Go->bg, $recv_buffer);
+        my $read_length = $socket->sysread(Go->bg, $read_buffer);
         
-        unless ($recv_length > 0 && $recv_length < 1000) {
-          diag $recv_length;
+        unless ($read_length > 0 && $read_length < 1000) {
+          diag $read_length;
           return 0;
         }
         
-        Fn->shorten_null_char($recv_buffer);
+        Fn->shorten_null_char($read_buffer);
         
-        my $content = $recv_buffer;
+        my $content = $read_buffer;
         
         unless (Fn->contains($content, "HTTP")) {
           diag dump $content;
@@ -194,7 +194,7 @@ class TestCase::IO::Socket {
         }
       }
       
-      # Basic
+      # Basic (UDP / datagram style test kept as-is)
       {
         my $host = "127.0.0.1";
         my $socket = IO::Socket::IP->new({Context => Go->bg, PeerAddr => $host, PeerPort => $port});
@@ -230,7 +230,7 @@ class TestCase::IO::Socket {
         $socket->close;
       }
       
-      # Auto socket close
+      # Auto socket close (UDP / datagram style test kept as-is)
       {
         my $host = "127.0.0.1";
         my $socket = IO::Socket::IP->new({Context => Go->bg, PeerAddr => $host, PeerPort => $port});
