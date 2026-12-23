@@ -36,7 +36,7 @@ ok(SPVM::TestCase::IO::Socket::IP->accept);
 
 ok(SPVM::TestCase::IO::Socket::IP->udp);
 
-ok(SPVM::TestCase::IO::Socket::IP->udp_sendto);
+ok(SPVM::TestCase::IO::Socket::IP->udp_send);
 
 $api->destroy_runtime_permanent_vars;
 

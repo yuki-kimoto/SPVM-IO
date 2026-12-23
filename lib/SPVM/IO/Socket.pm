@@ -258,34 +258,6 @@ Exceptions:
 
 If this socket is not opened or already closed, an exception is thrown.
 
-=head2 recvfrom
-
-C<method recvfrom : int ($context : L<Go::Context|SPVM::Go::Context>, $buffer : mutable string, $length : int, $flags : int, $from_ref : L<Sys::Socket::Sockaddr|SPVM::Sys::Socket::Sockaddr>[], $offset : int = 0)>
-
-Performs recvfrom operation and returns read length with a context $context.
-
-If no data is available, it yields until the socket is ready.
-
-Exceptions:
-
-Exceptions thrown by L<Sys#recvfrom|SPVM::Sys/"recvfrom"> method could be thrown.
-
-Exceptions thrown by L<Go::Poll#read|SPVM:Go::Poll/"read"> method could be thrown.
-
-=head2 sendto
-
-C<method sendto : int ($context : L<Go::Context|SPVM::Go::Context>, $buffer : string, $flags : int, $to : L<Sys::Socket::Sockaddr|SPVM::Sys::Socket::Sockaddr>, $length : int = -1, $offset : int = 0);>
-
-Performs sendto operation and returns write length with a context.
-
-If the transmit buffer is full, it yields until space becomes available.
-
-Exceptions:
-
-Exceptions thrown by L<Sys#sendto|SPVM::Sys/"sendto"> method could be thrown.
-
-Exceptions thrown by L<Go::Poll#write|SPVM:Go::Poll/"write"> method could be thrown.
-
 =head2 recv
 
 C<method recv : L<Sys::Socket::Sockaddr|SPVM::Sys::Socket::Sockaddr> ($context : L<Go::Context|SPVM::Go::Context>, $buffer : mutable string, $length : int = -1, $flags : int = 0, $offset : int = 0, $no_return_value : int = 0);>
@@ -298,13 +270,13 @@ Exceptions thrown by L<Go::Socket#recv|SPVM::Go::Socket/recv> method could be th
 
 =head2 send
 
-C<method send : int ($context : L<Go::Context|SPVM::Go::Context>, $buffer : string, $flags : int = 0, $length : int = -1, $offset : int = 0);>
+C<method send : int ($context : L<Go::Context|SPVM::Go::Context>, $buffer : string, $flags : int = 0, $to : L<Sys::Socket::Sockaddr|SPVM::Sys::Socket::Sockaddr> = undef, $length : int = -1, $offset : int = 0);>
 
-Performs send operation by calling L</"sendto"> with $to set to undef.
+Performs send operation by calling L<Go::Socket#send|SPVM::Go::Socket/send>.
 
 Exceptions:
 
-Exceptions thrown by L</"sendto"> method could be thrown.
+Exceptions thrown by L<Go::Socket#send|SPVM::Go::Socket/send> method could be thrown.
 
 =head2 sysread
 
