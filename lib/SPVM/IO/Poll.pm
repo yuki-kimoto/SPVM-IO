@@ -152,8 +152,6 @@ Returns the event mask which represents the events that happened on the file des
 
 =item * L<IO|SPVM::IO>
 
-=item * L<IO::Select|SPVM::IO::Select>
-
 =item * L<Go|SPVM::Go>
 
 =back
