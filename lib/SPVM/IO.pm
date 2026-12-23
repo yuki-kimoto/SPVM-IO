@@ -34,19 +34,25 @@ Classes in IO distribution in L<SPVM> has methods to manipulate file IO, directo
 
 =item * L<IO::File|SPVM::IO::File>
 
+=item * L<IO::Dir|SPVM::IO::Dir>
+
+=item * L<IO::Pipe|SPVM::IO::Pipe>
+
+=item * L<IO::Pipe::End|SPVM::IO::Pipe::End>
+
 =item * L<IO::Socket|SPVM::IO::Socket>
 
 =item * L<IO::Socket::IP|SPVM::IO::Socket::IP>
+
+=item * L<IO::Socket::IP::Import::IPv4|SPVM::IO::Socket::IP::Import::IPv4>
+
+=item * L<IO::Socket::IP::Import::IPv6|SPVM::IO::Socket::IP::Import::IPv6>
 
 =item * L<IO::Socket::INET|SPVM::IO::Socket::INET>
 
 =item * L<IO::Socket::INET6|SPVM::IO::Socket::INET6>
 
 =item * L<IO::Socket::UNIX|SPVM::IO::Socket::UNIX>
-
-=item * L<IO::Poll|SPVM::IO::Poll>
-
-=item * L<IO::Dir|SPVM::IO::Dir>
 
 =back
 
