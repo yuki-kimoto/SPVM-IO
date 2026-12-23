@@ -288,13 +288,13 @@ Exceptions thrown by L<Go::Poll#write|SPVM:Go::Poll/"write"> method could be thr
 
 =head2 recv
 
-C<method recv : int ($context : L<Go::Context|SPVM::Go::Context>, $buffer : mutable string, $length : int = -1, $flags : int = 0, $offset : int = 0);>
+C<method recv : L<Sys::Socket::Sockaddr|SPVM::Sys::Socket::Sockaddr> ($context : L<Go::Context|SPVM::Go::Context>, $buffer : mutable string, $length : int = -1, $flags : int = 0, $offset : int = 0, $no_return_value : int = 0);>
 
-Performs recv operation by calling L</"recvfrom"> with $from_ref set to undef.
+Performs recv operation by calling L<Go::Socket#recv|SPVM::Go::Socket/recv>.
 
 Exceptions:
 
-Exceptions thrown by L</"recvfrom"> method could be thrown.
+Exceptions thrown by L<Go::Socket#recv|SPVM::Go::Socket/recv> method could be thrown.
 
 =head2 send
 
