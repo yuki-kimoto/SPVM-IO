@@ -208,11 +208,10 @@ class TestCase::IO::Socket::UNIX {
           }
           
           my $read_data = (mutable string)new_string_len 1024;
-          my $read_length = -1;
           
           while (1) {
             eval {
-              $read_length = $socket->recv(Go->bg, $read_data, length $read_data);
+              $socket->recv(Go->bg, $read_data, length $read_data);
             };
             if ($@) {
               my $errno = Sys::Socket::Errno->errno;
@@ -229,6 +228,7 @@ class TestCase::IO::Socket::UNIX {
             last;
           }
           
+          my $read_length = length $read_data;
           if ($read_length > 0) {
             my $response = Fn->substr($read_data, 0, $read_length);
             unless ($response eq $write_data) {

@@ -195,8 +195,9 @@ class IO::Socket extends IO::Handle {
     return $go_socket->send($context, $buffer, $flags, $to, $length, $offset);
   }
   
-  method recv : int ($context : Go::Context, $buffer : mutable string, $length : int = -1, $flags : int = 0, $offset : int = 0) {
-    return $self->recvfrom($context, $buffer, $length, $flags, (Sys::Socket::Sockaddr[])undef, $offset);
+  method recv : Sys::Socket::Sockaddr ($context : Go::Context, $buffer : mutable string, $length : int = -1, $flags : int = 0, $offset : int = 0) {
+    my $go_socket = $self->{go_socket};
+    return $go_socket->recv($context, $buffer, $length, $flags, $offset);
   }
   
   method send : int ($context : Go::Context, $buffer : string, $flags : int = 0, $length : int = -1, $offset : int = 0) {
