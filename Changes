@@ -1,5 +1,21 @@
 Revision history for SPVM::IO
 
+0.268 2026-12-23
+  [Requirement Changes]
+    - Require SPVM::Go 0.087.
+  [Incompatible Changes]
+    - Remove IO::Poll class.
+    - Remove IO::Select class.
+    - Remove sendto and recvfrom methods from IO::Socket.
+    - Change IO::Socket#recv return type from int (length) to Sys::Socket::Sockaddr.
+    - Change IO::Socket#send arguments to accept an optional $to : Sys::Socket::Sockaddr parameter (matching Go::Socket#send).
+  [Internal Changes]
+    - Use Go::Socket instead of Go::Poll.
+    - Catch up IO::Pipe::End with latest SPVM::Go.
+  [Test Improvement]
+    - Use sysread/syswrite instead of recv/send for stream sockets in socket, unix, select, and online tests.
+    - Update datagram tests to pass $peer to IO::Socket#send for unconnected sockets.
+
 0.267 2026-12-17
   [Changes]
     - Use Go#start method in needed all places.
