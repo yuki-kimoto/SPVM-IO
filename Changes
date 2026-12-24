@@ -1,5 +1,9 @@
 Revision history for SPVM::IO
 
+0.269 2026-12-24
+  [Incompatible Changes]
+    - Remove IO::Socket::INET and IO::Socekt::INET6 in favor of IO::Socket::IP.
+
 0.268 2026-12-23
   [Requirement Changes]
     - Require SPVM::Go 0.087.
