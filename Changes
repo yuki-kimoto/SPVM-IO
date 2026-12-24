@@ -1,4 +1,8 @@
-Revision history for SPVM::IO
+Version history for SPVM::IO
+
+0.270 2026-12-24
+  [Incompatible Changes]
+    - IO::Socket and IO::Pipe are separated to the different distributions.
 
 0.269 2026-12-24
   [Incompatible Changes]
