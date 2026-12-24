@@ -18,10 +18,6 @@ lib/SPVM/IO/Pipe/End.pm
 lib/SPVM/IO/Pipe/End.spvm
 lib/SPVM/IO/Socket.pm
 lib/SPVM/IO/Socket.spvm
-lib/SPVM/IO/Socket/INET.pm
-lib/SPVM/IO/Socket/INET.spvm
-lib/SPVM/IO/Socket/INET6.pm
-lib/SPVM/IO/Socket/INET6.spvm
 lib/SPVM/IO/Socket/IP.pm
 lib/SPVM/IO/Socket/IP.spvm
 lib/SPVM/IO/Socket/IP/Import/IPv4.pm
@@ -38,8 +34,6 @@ README.md
 t/IO-Dir.t
 t/IO-File.t
 t/IO-Pipe.t
-t/IO-Socket-INET.t
-t/IO-Socket-INET6.t
 t/IO-Socket-IP-deadline.t
 t/IO-Socket-IP-ipv6.t
 t/IO-Socket-IP.t
@@ -53,8 +47,6 @@ t/lib/SPVM/TestCase/IO/Dir.spvm
 t/lib/SPVM/TestCase/IO/File.spvm
 t/lib/SPVM/TestCase/IO/Pipe.spvm
 t/lib/SPVM/TestCase/IO/Socket.spvm
-t/lib/SPVM/TestCase/IO/Socket/INET.spvm
-t/lib/SPVM/TestCase/IO/Socket/INET6.spvm
 t/lib/SPVM/TestCase/IO/Socket/IP.spvm
 t/lib/SPVM/TestCase/IO/Socket/Online.spvm
 t/lib/SPVM/TestCase/IO/Socket/UNIX.spvm

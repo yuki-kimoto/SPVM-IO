@@ -1,6 +1,6 @@
 class TestCase::IO::Socket::Online {
   use IO::Socket;
-  use IO::Socket::INET;
+  use IO::Socket::IP;
   use IO::Socket::UNIX;
   use Go::WaitGroup;
   use Go;

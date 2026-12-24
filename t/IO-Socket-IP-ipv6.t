@@ -6,7 +6,6 @@ use lib 't/lib';
 
 use IO::Socket::IP;
 
-use SPVM 'TestCase::IO::Socket::INET6';
 use SPVM 'TestCase::IO::Socket::IP';
 
 my $api = SPVM::api();

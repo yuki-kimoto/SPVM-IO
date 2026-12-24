@@ -9,38 +9,40 @@ SPVM::IO::Socket::IP - IPv4/IPv6 Sockets
 =head1 Usage
 
   use IO::Socket::IP;
-  use Sys::Socket::Constant as SOCKET;
+  use Go;
   
-  # Client Socket
-  my $host = "www.perl.org";
-  my $port = 80;
-  my $socket = IO::Socket::IP->new({
-    Context => Go->bg,
-    PeerAddr => $host,
-    PeerPort => $port
-  });
-  
-  # Server Socket
-  my $socket = IO::Socket::IP->new({
-    Context => Go->bg,
-    LocalAddr => 'localhost',
-    LocalPort => 9000,
-    Listen    => 0, # SOMAXCONN
-  });
-   
-  # IPv6 Client Socket
-  my $host = "google.com";
-  my $port = 80;
-  my $socket = IO::Socket::IP->new({
-    Context => Go->bg,
-    PeerAddr => $host,
-    PeerPort => $port,
-    Domain => SOCKET->AF_INET6,
+  Go->start(method : int {
+    # Client Socket
+    my $host = "www.perl.org";
+    my $port = 80;
+    my $socket = IO::Socket::IP->new({
+      Context => Go->bg,
+      PeerAddr => $host,
+      PeerPort => $port
+    });
+    
+    # Server Socket
+    my $socket = IO::Socket::IP->new({
+      Context => Go->bg,
+      LocalAddr => 'localhost',
+      LocalPort => 9000,
+      Listen    => 0, # SOMAXCONN
+    });
+     
+    # IPv6 Client Socket
+    my $host = "google.com";
+    my $port = 80;
+    my $socket = IO::Socket::IP->new({
+      Context => Go->bg,
+      PeerAddr => $host,
+      PeerPort => $port,
+      Domain => SOCKET->AF_INET6,
+    });
   });
 
 =head1 Description
 
-IO::Socket::INET class in L<SPVM> represents an IPv4 or IPv6 socket.
+IO::Socket::IP class in L<SPVM> represents an IPv4 or IPv6 socket.
 
 =head1 Super Class
 
@@ -291,16 +293,6 @@ Implementation:
 If L<domain|SPVM::IO::Socket/"domain"> field is C<AF_INET>, this method calls L<IO::Socket::IP::Import::IPv4#create_sockaddr|SPVM::IO::Socket::IP::Import::IPv4/"create_sockaddr"> method.
 
 If L<domain|SPVM::IO::Socket/"domain"> field is C<AF_INET6>, this method calls L<IO::Socket::IP::Import::IPv6#create_sockaddr|SPVM::IO::Socket::IP::Import::IPv6/"create_sockaddr"> method.
-
-=head1 Well Known Child Classes
-
-=over 2
-
-=item * L<IO::Socket::INET|SPVM::IO::Socket::INET>
-
-=item * L<IO::Socket::INET6|SPVM::IO::Socket::INET6>
-
-=back
 
 =head2 See Also
 

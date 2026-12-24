@@ -68,10 +68,6 @@ B<Example:>
 
 =item * L<IO::Socket::IP|SPVM::IO::Socket::IP>
 
-=item * L<IO::Socket::INET|SPVM::IO::Socket::INET>
-
-=item * L<IO::Socket::INET6|SPVM::IO::Socket::INET6>
-
 =back
 
 =head1 Super Class
